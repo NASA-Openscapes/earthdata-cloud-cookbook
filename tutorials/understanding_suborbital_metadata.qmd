@@ -618,7 +618,7 @@ remote_file = earthaccess.open(reflectance_links)[0]
 ```
 
 ```{python}
-ds = xr.open_dataset(remote_file, engine="h5netcdf")
+ds = xr.open_dataset(remote_file, engine="h5netcdf", group="reflectance")
 ds
 ```
 
