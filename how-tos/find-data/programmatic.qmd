@@ -11,7 +11,7 @@ Here are our recommended approaches for finding data with code, from the command
 ::: {.panel-tabset group="language"}
 ## Python
 
-In Python we can use the [`earthaccess`](https://nsidc.github.io/earthaccess/) library (renamed, previously `earthdata`)
+In Python we can use the [`earthaccess`](https://earthaccess.readthedocs.io/en/stable/) library.
 
 To install the package we'll run this code from the command line. Note: you can run shell code directly from a Jupyter Notebook cell by adding a `!`, so it would be `!conda install`.
 
@@ -26,21 +26,31 @@ This example searches for data from the [Land Processes DAAC](https://lpdaac.usg
 ```python
 ## In Python
 ## Import packages
-from earthaccess import DataGranules, DataCollections
+import earthaccess
 from pprint import pprint 
 
+## We'll search for collections that match our keyword of interest
 
-## We'll get 4 collections that match with our keyword of interest
-collections = DataCollections().keyword("REFLECTANCE").cloud_hosted(True).get(4)
+collections = earthaccess.search_datasets(
+    keyword = 'REFLECTANCE')
+len(collections)
 
-## Let's print 2 collections
+## earthacces.search_datasets searches NASA's Common Metadata Repository and yields thousands of returns 
+
+## Let's print the first 2 collections returned in our search
+
 for collection in collections[0:2]:
     print(pprint(collection.summary()) , collection.abstract(), "\n")
-    
-## Search for files from the second dataset result over a small plot in Nebraska, USA for two weeks in September 2022
-granules = DataGranules().concept_id("C2021957657-LPCLOUD").temporal("2022-09-10","2022-09-24").bounding_box(-101.67271,41.04754,-101.65344,41.06213)
+   
+## Search for files from the first data set result over a small plot in Nebraska, USA for two weeks in September 2022
+pprint(result[0].summary())
+
+granules = earthaccess.search_data(
+    concept_id = "C2021957657-LPCLOUD",
+    temporal = ("2022-09-10","2022-09-24"),
+    bounding_box = (-101.67271,41.04754,-101.65344,41.06213)
+    )
 print(len(granules))
-granules
 ```
 
 ## R
