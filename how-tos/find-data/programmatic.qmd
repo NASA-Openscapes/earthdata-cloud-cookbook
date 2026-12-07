@@ -43,7 +43,7 @@ for collection in collections[0:2]:
     print(pprint(collection.summary()) , collection.abstract(), "\n")
    
 ## Search for files from the first data set result over a small plot in Nebraska, USA for two weeks in September 2022
-pprint(result[0].summary())
+pprint(collections[0].concept_id())
 
 granules = earthaccess.search_data(
     concept_id = "C2021957657-LPCLOUD",
@@ -51,6 +51,9 @@ granules = earthaccess.search_data(
     bounding_box = (-101.67271,41.04754,-101.65344,41.06213)
     )
 print(len(granules))
+
+## Print information about the granules returned including data access links
+print(granules)
 ```
 
 ## R
