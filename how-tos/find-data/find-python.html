@@ -951,80 +951,75 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Here are our recommended approaches for finding data with Python, from the command line or a notebook.</p>
-<p>In Python we can use the <a href="https://nsidc.github.io/earthaccess/"><code>earthaccess</code></a> library.</p>
+<p>In Python we can use the <a href="https://earthaccess.readthedocs.io/en/stable/user/explanation/search/"><code>earthaccess</code></a> library.</p>
 <p>This example searches for data from the <a href="https://lpdaac.usgs.gov/">Land Processes DAAC</a> with a spatial bounding box and temporal range.</p>
 <div id="cell-4" class="cell" data-tags="[]" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Import packages</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> earthaccess</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> earthaccess <span class="im">import</span> DataGranules, DataCollections</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pprint <span class="im">import</span> pprint </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pprint <span class="im">import</span> pprint </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="cell-5" class="cell" data-tags="[]" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">## We'll get 4 collections that match with our keyword of interest</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>collections <span class="op">=</span> DataCollections().keyword(<span class="st">"REFLECTANCE"</span>).cloud_hosted(<span class="va">True</span>).get(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">## We'll search for collections that match our keyword of interest</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>collections <span class="op">=</span> earthaccess.search_datasets(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    keyword <span class="op">=</span> <span class="st">'REFLECTANCE'</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(collections)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<pre><code>2334</code></pre>
+</div>
 </div>
 <div id="cell-6" class="cell" data-tags="[]" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Let's print 2 collections</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> collection <span class="kw">in</span> collections[<span class="dv">0</span>:<span class="dv">2</span>]:</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(pprint(collection.summary()) , collection.abstract(), <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Let's print the first 2 collections returned in our search</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> collection <span class="kw">in</span> collections[<span class="dv">0</span>:<span class="dv">2</span>]:</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(pprint(collection.summary()) , collection.abstract(), <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{'cloud-info': {'Region': 'us-west-2',
-                'S3BucketAndObjectPrefixNames': ['s3://lp-prod-protected/MOD09GA.061',
-                                                 's3://lp-prod-public/MOD09GA.061'],
-                'S3CredentialsAPIDocumentationURL': 'https://data.lpdaac.earthdatacloud.nasa.gov/s3credentialsREADME',
-                'S3CredentialsAPIEndpoint': 'https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials'},
- 'concept-id': 'C2202497474-LPCLOUD',
- 'file-type': "[{'Format': 'HDF-EOS2', 'FormatType': 'Native', 'Media': "
-              "['HTTPS', 'Earthdata Cloud']}]",
- 'get-data': ['https://e4ftl01.cr.usgs.gov/MOLT/MOD09GA.061/',
-              'https://search.earthdata.nasa.gov/search/granules?p=C2202497474-LPCLOUD',
-              'https://appeears.earthdatacloud.nasa.gov/',
-              'https://earthexplorer.usgs.gov/'],
- 'short-name': 'MOD09GA',
- 'version': '061'}
-None The MOD09GA Version 6.1 product provides an estimate of the surface spectral reflectance of Terra Moderate Resolution Imaging Spectroradiometer (MODIS) Bands 1 through 7, corrected for atmospheric conditions such as gasses, aerosols, and Rayleigh scattering. Provided along with the 500 meter (m) surface reflectance, observation, and quality bands are a set of ten 1 kilometer (km) observation bands and geolocation flags. The reflectance layers from the MOD09GA are used as the source data for many of the MODIS land products. 
-
-Validation at stage 3 (https://modis-land.gsfc.nasa.gov/MODLAND_val.html) has been achieved for the MODIS Surface Reflectance products. Further details regarding MODIS land product validation for the MOD09 data product is available from the MODIS Land Team Validation site (https://modis-land.gsfc.nasa.gov/ValStatus.php?ProductID=MOD09).
-
- Improvements/Changes from Previous Versions
-
-* The Version 6.1 Level-1B (L1B) products have been improved by undergoing various calibration changes that include: changes to the response-versus-scan angle (RVS) approach that affects reflectance bands for Aqua and Terra MODIS, corrections to adjust for the optical crosstalk in Terra MODIS infrared (IR) bands, and corrections to the Terra MODIS forward look-up table (LUT) update for the period 2012 - 2017.
-* A polarization correction has been applied to the L1B Reflective Solar Bands (RSB).
-
- 
+                'S3BucketAndObjectPrefixNames': ['s3://ornl-cumulus-prod-protected/above/ABoVE_MODIS_MAIAC_Reflectance/data',
+                                                 's3://ornl-cumulus-prod-public/above/ABoVE_MODIS_MAIAC_Reflectance'],
+                'S3CredentialsAPIDocumentationURL': 'https://data.ornldaac.earthdata.nasa.gov/s3credentialsREADME',
+                'S3CredentialsAPIEndpoint': 'https://data.ornldaac.earthdata.nasa.gov/s3credentials'},
+ 'concept-id': 'C2192631093-ORNL_CLOUD',
+ 'file-type': "[{'Format': 'HDF4', 'TotalCollectionFileSize': 1.172, "
+              "'TotalCollectionFileSizeUnit': 'TB'}]",
+ 'get-data': ['https://search.earthdata.nasa.gov/search/granules?p=C2192631093-ORNL_CLOUD'],
+ 'short-name': 'ABoVE_MODIS_MAIAC_Reflectance_1858',
+ 'version': '1'}
+None This dataset provides angular corrections of MODIS Multi-Angle Implementation of Atmospheric Correction algorithm (MAIAC) surface reflectances across the ABoVE domain in Alaska and western Canada from 2000 to 2017. Using random forests (RF), a machine-learning approach, the original MAIAC reflectance data were corrected to consistent view and illumination angles (0 degree view zenith angle and 45 degree of sun zenith angle) to reduce artifacts and variability due to angular effects. The original MAIAC data's sub-daily temporal resolution and 1 km spatial resolution with seven land bands (bands 1-7) and five ocean bands (bands 8-12) were preserved. The resulting surface reflectance data are suitable for long-term studies on patterns, processes, and dynamics of surface phenomena. The data cover 11 different Terra and Aqua satellite MODIS MAIAC tiles. 
 
 {'cloud-info': {'Region': 'us-west-2',
-                'S3BucketAndObjectPrefixNames': ['s3://lp-prod-protected/MOD09GQ.061',
-                                                 's3://lp-prod-public/MOD09GQ.061'],
+                'S3BucketAndObjectPrefixNames': ['s3://lp-prod-protected/HLSL30.020',
+                                                 's3://lp-prod-public/HLSL30.020'],
                 'S3CredentialsAPIDocumentationURL': 'https://data.lpdaac.earthdatacloud.nasa.gov/s3credentialsREADME',
                 'S3CredentialsAPIEndpoint': 'https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials'},
- 'concept-id': 'C2343115666-LPCLOUD',
- 'file-type': "[{'Format': 'HDF-EOS2', 'FormatType': 'Native', 'Media': "
-              "['HTTPS', 'Earthdata Cloud']}]",
- 'get-data': ['https://e4ftl01.cr.usgs.gov/MOLT/MOD09GQ.061/',
-              'https://search.earthdata.nasa.gov/search?q=C2343115666-LPCLOUD',
-              'https://earthexplorer.usgs.gov/',
+ 'concept-id': 'C2021957657-LPCLOUD',
+ 'file-type': "[{'Media': ['Earthdata Cloud', 'HTTPS'], 'Format': 'COG', "
+              "'FormatType': 'Native', 'AverageFileSize': 20, "
+              "'AverageFileSizeUnit': 'MB', "
+              "'TotalCollectionFileSizeBeginDate': "
+              "'2013-04-11T00:00:00.000Z'}]",
+ 'get-data': ['https://search.earthdata.nasa.gov/search/granules?p=C2021957657-LPCLOUD',
               'https://appeears.earthdatacloud.nasa.gov/'],
- 'short-name': 'MOD09GQ',
- 'version': '061'}
-None The MOD09GQ Version 6.1 product provides an estimate of the surface spectral reflectance of Terra Moderate Resolution Imaging Spectroradiometer (MODIS) 250 meter (m) bands 1 and 2, corrected for atmospheric conditions such as gasses, aerosols, and Rayleigh scattering. Along with the 250 m surface reflectance bands are the Quality Assurance (QA) layer and five observation layers. This product is intended to be used in conjunction with the quality and viewing geometry information of the 500 m product (MOD09GA). 
+ 'short-name': 'HLSL30',
+ 'version': '2.0'}
+None The Harmonized Landsat Sentinel-2 (HLS) project provides consistent surface reflectance (SR) and top of atmosphere (TOA) brightness data from a virtual constellation of satellite sensors. The Operational Land Imager (OLI) is housed aboard the joint NASA/USGS Landsat 8 and Landsat 9 satellites, while the Multi-Spectral Instrument (MSI) is mounted aboard Europe’s Copernicus Sentinel-2A, Sentinel-2B, and Sentinel-2C satellites. The combined measurement enables global observations of the land every 1.6 days at 30-meter (m) spatial resolution. The HLS project uses a set of algorithms to obtain seamless products from OLI and MSI that include atmospheric correction, cloud and cloud-shadow masking, spatial co-registration and common gridding, illumination and view angle normalization, and spectral bandpass adjustment.
 
-Validation at stage 3 (https://modis-land.gsfc.nasa.gov/MODLAND_val.html) has been achieved for the MODIS Surface Reflectance products. Further details regarding MODIS land product validation for the MOD09 data product is available from the MODIS Land Team Validation site (https://modis-land.gsfc.nasa.gov/ValStatus.php?ProductID=MOD09).
+The HLSL30 product provides 30-m Nadir Bidirectional Reflectance Distribution Function (BRDF)-Adjusted Reflectance (NBAR) and is derived from Landsat 8/9 OLI data products. The [HLSS30](https://doi.org/10.5067/HLS/HLSS30.002) and HLSL30 products are gridded to the same resolution and Military Grid Reference System ([MGRS](https://hls.gsfc.nasa.gov/products-description/tiling-system/)) tiling system and thus are “stackable” for time series analysis.
 
-Improvements/Changes from Previous Versions
+The HLSL30 product is provided in Cloud Optimized GeoTIFF (COG) format, and each band is distributed as a separate file. There are 11 bands included in the HLSL30 product along with one quality assessment (QA) band and four angle bands. See the User Guide for a more detailed description of the individual bands provided in the HLSL30 product.
 
-* The Version 6.1 Level-1B (L1B) products have been improved by undergoing various calibration changes that include: changes to the response-versus-scan angle (RVS) approach that affects reflectance bands for Aqua and Terra MODIS, corrections to adjust for the optical crosstalk in Terra MODIS infrared (IR) bands, and corrections to the Terra MODIS forward look-up table (LUT) update for the period 2012 - 2017.
-* A polarization correction has been applied to the L1B Reflective Solar Bands (RSB). 
+The HLS project is funded by NASA’s Satellite Needs Working Group (SNWG) which provides data products developed to meet the needs of stakeholders from US government agencies.
+
+For information on [known issues](https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/documents/HLS_v2.0_L30_known_issues_April2026.pdf) see the anomalies link under the Documents and Resources tab. 
 </code></pre>
 </div>
 </div>
 <div id="cell-7" class="cell" data-tags="[]" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Search for files from the second dataset result over a small plot in Nebraska, USA for two weeks in September 2022</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>granules <span class="op">=</span> earthaccess.search_data(concept_id <span class="op">=</span> <span class="st">"C2021957657-LPCLOUD"</span>, </span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                                   temporal <span class="op">=</span> (<span class="st">"2022-09-10"</span>,<span class="st">"2022-09-24"</span>),</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                                   bounding_box <span class="op">=</span> (<span class="op">-</span><span class="fl">101.67271</span>,<span class="fl">41.04754</span>,<span class="op">-</span><span class="fl">101.65344</span>,<span class="fl">41.06213</span>))           </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Granules found: 8</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Search for files from the Harmonized Landsat Sentinel-2 HLSS30 data set (concept_id = C2021957657-LPCLOUD) result over a small plot in Nebraska, USA for two weeks in September 2022</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>granules <span class="op">=</span> earthaccess.search_data(concept_id <span class="op">=</span> <span class="st">"C2021957657-LPCLOUD"</span>, </span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                                   temporal <span class="op">=</span> (<span class="st">"2022-09-10"</span>,<span class="st">"2022-09-24"</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                                   bounding_box <span class="op">=</span> (<span class="op">-</span><span class="fl">101.67271</span>,<span class="fl">41.04754</span>,<span class="op">-</span><span class="fl">101.65344</span>,<span class="fl">41.06213</span>))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(granules)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>8</code></pre>
 </div>
 </div>
 
