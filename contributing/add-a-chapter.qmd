@@ -1,0 +1,38 @@
+---
+title: "Add a new recipe"
+---
+
+This guide will help you contribute a new tutorial or how-to recipe. Use the [quick guide](#quick-guide) for a checklist, or the [step-by-step guide](#step-by-step-guide) for the planned walkthrough. To change existing content, see [Edit an existing recipe](edit-recipe.qmd).
+
+## Quick guide
+
+<!-- Existing checklist retained for the structure pass; review execution and output guidance in the content pass. -->
+1.  Start from one of our notebook templates (don't start from a blank
+    file — this keeps new chapters consistent with the rest of the
+    Cookbook):
+    -   [Python Jupyter Notebook Template](templates/notebook-template-python-jupyter.ipynb)
+    -   [Python Quarto Template](templates/notebook-template-python-quarto.qmd)
+    -   [R Quarto Template](templates/notebook-template-r-quarto.qmd)
+2.  Create a branch.
+3.  Set up your environment (`uv` or `conda`).
+4.  Make your edits / write your content.
+5.  Render it locally to check it and generate output — this updates
+    files under `_freeze/`.
+6.  Commit and push, **including the `_freeze/` changes**, so GitHub
+    Pages shows your rendered output without re-running your code.
+7.  Open a pull request.
+
+
+## Step-by-step guide
+
+This walkthrough will expand the quick guide with commands, expected results, and common problems.
+
+Planned content:
+
+- Decide where the recipe fits and discuss the idea if helpful.
+- Choose a template and prepare a branch or fork and environment.
+- Write the recipe and add it to the Cookbook navigation.
+- Execute the example, preview the page, and identify the outputs to commit for each file format.
+- Open a pull request, request review, and respond to feedback.
+
+For now, see [Contributor setup](setup.qmd), the [existing workflow](workflow.qmd), and [Writing guidelines & templates](writing-guidelines.qmd).

@@ -206,38 +206,44 @@ website:
             href: appendix/authentication.qmd
 
       # ============================================================
-      # SECTION 7: COMMUNITY & RESOURCES
+      # SECTION 7: COMMUNITY & CONTRIBUTING
       # ============================================================
-      - section: "Community & Resources"
+      - section: "Community & Contributing"
+        href: community/index.qmd
         contents:
-          - section: "Contributing"
+          - text: "Get help & connect"
+            href: community/get-help.qmd
+          - section: "Contribute to the Cookbook"
             href: contributing/index.qmd
             contents:
-              - text: "Calendaring and Project Management"
-                href: contributing/calendar-project-management.qmd
-              - text: "Onboarding Mentors"
-                href: contributing/onboarding.qmd
-              - text: "Setup"
-                href: contributing/setup.qmd
-              - text: "Workflows"
-                href: contributing/workflow.qmd
-              - text: "Quarto Tutorial"
-                href: contributing/quarto-website-tutorial.md
-              - text: "Troubleshooting"
-                href: contributing/troubleshooting.md
-              - text: "Community Guidelines"
-                href: contributing/community.md
-              - text: "Computing Environment"
-                href: contributing/environment.qmd
+              - text: "Make a small edit"
+                href: contributing/small-edit.qmd
+              - text: "Edit an existing recipe"
+                href: contributing/edit-recipe.qmd
+              - text: "Add a new recipe"
+                href: contributing/add-a-chapter.qmd
+              - text: "Writing guidelines & templates"
+                href: contributing/writing-guidelines.qmd
+              - text: "Test & review contributions"
+                href: contributing/review.qmd
           - section: "Workshops & Hackathons"
             href: workshops/index.qmd
             contents:
-              - text: "Workshop Setup"
+              - text: "Prepare for a workshop"
                 href: workshops/setup.md
-          - text: "Cloud Environment Setup"
-            href: environment-setup/index.qmd
-          - text: "Privacy Policy"
-            href: privacy.qmd
+              - text: "Past events & materials"
+                href: workshops/previous-workshops.qmd
+          - section: "For Mentors & Organizers"
+            href: team-program-resources/index.qmd
+            contents:
+              - text: "Mentor onboarding"
+                href: team-program-resources/onboarding.qmd
+              - text: "Planning & coordination"
+                href: team-program-resources/calendar-project-management.qmd
+              - text: "Shared computing infrastructure"
+                href: team-program-resources/environment.qmd
+      - text: "Privacy Policy"
+        href: privacy.qmd
 
 format:
   html:

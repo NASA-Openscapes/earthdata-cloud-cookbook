@@ -1,5 +1,5 @@
 ---
-title: Setup for tutorials
+title: "Prepare for a workshop"
 ---
 
 *This tutorial was originally developed for the [2021 Cloud Hackathon](https://nasa-openscapes.github.io/2021-Cloud-Hackathon/) and iterated for the [2021 Cloud Workshop at AGU](https://nasa-openscapes.github.io/2021-Cloud-Workshop-AGU/tutorials/00_Setup.html)*

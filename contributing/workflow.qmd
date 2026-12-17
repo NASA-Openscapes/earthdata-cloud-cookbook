@@ -82,12 +82,27 @@ locally. That's the workflow we'll walk through here. A great resource
 on GitHub setup and collaboration is [Happy Git with
 R](https://happygitwithr.com/), which includes fantastic background
 philosophy as well as bash commands for setup, workflows, and
-collaboration.
+collaboration. If something's gone wrong and you're not sure how to fix
+it, [Git Flight Rules](https://github.com/k88hudson/git-flight-rules)
+is a comprehensive, well-maintained guide to what to do when things go
+wrong with git on the command line.
 
 The following assumes you've completed the [initial
 setup](/contributing/setup.qmd) from the previous chapter.
 
 ### Branch setup {#branch-setup}
+
+::: {.callout-note collapse="true"}
+## Not a git repository?
+
+If you see this in your terminal (for example on JupyterHub), you likely
+need to `cd` into your GitHub folder first:
+
+``` bash
+fatal: not a git repository (or any parent up to mount point /home)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+```
+:::
 
 First off, check what branch you're on and pull the most recent edits
 from the main branch. If you need to switch branches, use
@@ -172,11 +187,11 @@ There are several ways to delete your local changes if you were playing
 around and want to reset. Here are a few:
 
 **Burn it all down** - delete the whole repo that you have locally, and
-then reclone.
+then reclone. Make sure you're in the right spot first (use `pwd` to
+check your present working directory and `cd` to change directory).
 
 ``` bash
-cd 2021-Cloud-Hackathon
-rm -rf 2021-Cloud-Hackathon 
+rm -rf YOUR-REPO
 ```
 
 **Undo changes you've maybe saved or committed, but not pushed**. This
@@ -186,7 +201,6 @@ If you've got changes saved, but not yet staged, committed, or pushed,
 you'll delete unstaged changes in the working directory with clean:
 
 ``` bash
-cd 2021-Cloud-Hackathon
 git clean -df
 git checkout -- .
 ```
