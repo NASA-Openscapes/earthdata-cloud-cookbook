@@ -6,7 +6,7 @@ execute:
 
 ## Introduction
 
-Here are our recommended approaches for finding data with code, from the command line or a notebook.
+Here are our recommended approaches for finding NASA Earthdata collections and granules programmatically in Python or R. For more detailed, runnable walkthroughs, see [How do I find data using Python?](find-python.ipynb), [How do I find data using R?](find-r.qmd), and [How do I find data with NASA's CMR-STAC API in R](CMR-STAC-Search.qmd).
 
 ::: {.panel-tabset group="language"}
 ## Python
@@ -27,29 +27,30 @@ This example searches for data from the [Land Processes DAAC](https://lpdaac.usg
 ## In Python
 ## Import packages
 import earthaccess
-from pprint import pprint 
+from pprint import pprint
 
 ## We'll search for collections that match our keyword of interest
-
 collections = earthaccess.search_datasets(
-    keyword = 'REFLECTANCE')
+    keyword="REFLECTANCE"
+)
 len(collections)
 
-## earthacces.search_datasets searches NASA's Common Metadata Repository and yields thousands of returns 
+## earthaccess.search_datasets searches NASA's Common Metadata Repository and yields thousands of returns
 
 ## Let's print the first 2 collections returned in our search
-
 for collection in collections[0:2]:
-    print(pprint(collection.summary()) , collection.abstract(), "\n")
-   
-## Search for files from the first data set result over a small plot in Nebraska, USA for two weeks in September 2022
+    pprint(collection.summary())
+    print(collection.abstract(), "\n")
+
+## Search for files from the Harmonized Landsat Sentinel-2 (HLSL30) collection
+## over a small plot in Nebraska, USA for two weeks in September 2022
 pprint(collections[0].concept_id())
 
 granules = earthaccess.search_data(
-    concept_id = "C2021957657-LPCLOUD",
-    temporal = ("2022-09-10","2022-09-24"),
-    bounding_box = (-101.67271,41.04754,-101.65344,41.06213)
-    )
+    concept_id="C2021957657-LPCLOUD",
+    temporal=("2022-09-10", "2022-09-24"),
+    bounding_box=(-101.67271, 41.04754, -101.65344, 41.06213),
+)
 print(len(granules))
 
 ## Print information about the granules returned including data access links
@@ -58,48 +59,37 @@ print(granules)
 
 ## R
 
-To find data in R, we'll also use the `earthaccess` python package - we can do so from R using the [`reticulate`](https://rstudio.github.io/reticulate/) package ([cheatsheet](https://www.rstudio.com/resources/cheatsheets/)). Note below that we import the python library as an R object we name `earthaccess`, as well as the `earthaccess$` syntax for accessing functions from the `earthaccess` library. The `granules` object has a list of JSON dictionaries with some extra dictionaries.
+In R we can use the [`earthdatalogin`](https://boettiger-lab.github.io/earthdatalogin/) package to authenticate with NASA Earthdata Login and search NASA's Common Metadata Repository (CMR) directly from R. For STAC-based discovery with `rstac` and accessing remote rasters with `terra` or `stars`, see [How do I find data using R?](find-r.qmd).
 
 ```r
 ## In R
-## load R libraries
-library(tidyverse) # install.packages("tidyverse") 
-library(reticulate) # install.packages("reticulate")
+## Install earthdatalogin (if not already installed)
+# install.packages("earthdatalogin")
 
-## load python library
-earthaccess <- reticulate::import("earthaccess") 
+## Load library and configure Earthdata Login authentication
+library(earthdatalogin)
+edl_netrc()
 
-## use earthaccess to access data # https://nsidc.github.io/earthaccess/tutorials/search-granules/
-granules <- earthaccess$search_data(
-  doi = "10.5067/SLREF-CDRV3",
-  temporal = reticulate::tuple("2017-01", "2017-02") # with an earthaccess update, this can be simply c() or list()
+## Search for Harmonized Landsat Sentinel-2 (HLSL30) granules over a small plot
+## in Nebraska, USA for two weeks in September 2022
+granule_urls <- edl_search(
+  short_name = "HLSL30",
+  version = "2.0",
+  temporal = c("2022-09-10", "2022-09-24"),
+  bounding_box = c(-101.67271, 41.04754, -101.65344, 41.06213)
 )
 
-## Granules found: 72
+length(granule_urls)
+head(granule_urls)
 
-## exploring
-granules # this is the result of the get request. 
-
-class(granules) # "list"
-## granules <- reticulate::py_to_r(granules) # Object to convert is not a Python object
-
-```
-
-## Matlab
-
-Matlab code coming soon!
-
-```bash
-## In Matlab
-## Coming soon!
-```
-
-## Command Line
-
-With `wget` and `curl`:
-
-```bash
-## In the command line
-## Coming soon!
+## Set parse_results = FALSE to inspect full granule metadata before extracting URLs
+granules <- edl_search(
+  short_name = "HLSL30",
+  version = "2.0",
+  temporal = c("2022-09-10", "2022-09-24"),
+  bounding_box = c(-101.67271, 41.04754, -101.65344, 41.06213),
+  parse_results = FALSE
+)
+granule_urls <- edl_extract_urls(granules)
 ```
 :::
